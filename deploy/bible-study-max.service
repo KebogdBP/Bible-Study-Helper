@@ -1,0 +1,27 @@
+[Unit]
+Description=Bible Study Helper MAX worker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=bible-study-max
+StateDirectoryMode=0700
+WorkingDirectory=/opt/bible-study-helper-max
+EnvironmentFile=/etc/bible-study-max/worker.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=BIBLE_DB=/opt/bible-study-helper-max/data/bible.sqlite
+Environment=STUDY_STATE=/var/lib/bible-study-max/study.sqlite
+ExecStart=/opt/bible-study-helper-max/.venv/bin/python -m study.max
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

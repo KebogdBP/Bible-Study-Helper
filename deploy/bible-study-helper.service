@@ -1,0 +1,27 @@
+[Unit]
+Description=Bible Study Guide Telegram worker
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=bible-study-helper
+StateDirectoryMode=0700
+WorkingDirectory=/opt/bible-study-helper
+EnvironmentFile=/etc/bible-study-helper/worker.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=BIBLE_DB=/opt/bible-study-helper/data/bible.sqlite
+Environment=STUDY_STATE=/var/lib/bible-study-helper/study.sqlite
+ExecStart=/opt/bible-study-helper/.venv/bin/python -m study
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

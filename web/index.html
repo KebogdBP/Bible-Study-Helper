@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru" data-type="software" data-radius="soft" data-buttons="tonal" data-motion="soft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Панель изучения Библии</title>
+  <link rel="icon" href="/assets/avatar.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/style.css?v=7">
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script src="/assets/app.js?v=9" type="module"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <img src="/assets/avatar.webp" alt="" width="34" height="34">
+    <span>Панель изучения Библии</span>
+    <a class="quiet close" id="close" href="https://t.me/StudyBibleGuide_bot">К боту <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="passage" aria-labelledby="passage-title">
+      <div class="passage-content">
+        <p class="label" id="edition" hidden></p>
+        <h1 id="passage-title">Подготовка к встрече</h1>
+        <figure id="scripture" hidden>
+          <blockquote id="preview"></blockquote>
+          <figcaption class="preview-note" id="preview-note" hidden></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="export-bar" id="export-bar" hidden>
+      <button class="quiet" type="button" id="send-export">Отправить MD и PDF в чат</button>
+      <a class="quiet" id="open-export-chat" href="https://t.me/StudyBibleGuide_bot" hidden>Перейти в чат</a>
+      <p class="status" id="export-status" role="status"></p>
+    </div>
+    <details class="notes" id="notes" hidden>
+      <summary>Заметки руководителя</summary>
+      <p id="note-text"></p>
+    </details>
+    <div class="workspace" id="workspace" hidden>
+      <div class="tabs" role="tablist" aria-label="Материалы для встречи">
+        <button type="button" class="tab" id="tab-context" role="tab" aria-selected="true" aria-controls="reading" data-mode="context"><span class="tab-icon" aria-hidden="true">📖</span><span>Контекст</span></button>
+        <button type="button" class="tab" id="tab-intro" role="tab" aria-selected="false" aria-controls="reading" tabindex="-1" data-mode="intro"><span class="tab-icon" aria-hidden="true">🎙️</span><span>Введение</span></button>
+        <button type="button" class="tab" id="tab-direction" role="tab" aria-selected="false" aria-controls="reading" tabindex="-1" data-mode="direction"><span class="tab-icon" aria-hidden="true">🧭</span><span>Направление группы</span></button>
+        <button type="button" class="tab" id="tab-questions" role="tab" aria-selected="false" aria-controls="reading" tabindex="-1" data-mode="questions"><span class="tab-icon" aria-hidden="true">💬</span><span>Вопросы</span></button>
+        <button type="button" class="tab" id="tab-interactive" role="tab" aria-selected="false" aria-controls="reading" tabindex="-1" data-mode="interactive"><span class="tab-icon" aria-hidden="true">✨</span><span>Интерактив</span></button>
+        <button type="button" class="tab" id="tab-weekly-practice" role="tab" aria-selected="false" aria-controls="reading" tabindex="-1" data-mode="weekly-practice"><span class="tab-icon" aria-hidden="true">📅</span><span>1/7</span></button>
+        <button type="button" class="tab" id="tab-dialog" role="tab" aria-selected="false" aria-controls="reading" tabindex="-1" data-mode="dialog"><span class="tab-icon" aria-hidden="true">✍️</span><span>Произвольная тема</span></button>
+      </div>
+      <section class="reader" id="reading" role="tabpanel" aria-labelledby="tab-context" tabindex="0">
+        <header class="reader-header">
+          <h2 id="mode-title">Контекст</h2>
+          <button class="quiet" type="button" id="copy" hidden>Копировать</button>
+        </header>
+        <div class="question-tabs" id="question-tabs" role="tablist" aria-label="Этап разбора" hidden>
+          <button class="question-tab" type="button" id="stage-observation" role="tab" aria-selected="false" aria-controls="material-panel" data-stage="questions-observation"><span aria-hidden="true">🔎</span>Наблюдение</button>
+          <button class="question-tab" type="button" id="stage-interpretation" role="tab" aria-selected="false" aria-controls="material-panel" tabindex="-1" data-stage="questions-interpretation"><span aria-hidden="true">💡</span>Толкование</button>
+          <button class="question-tab" type="button" id="stage-application" role="tab" aria-selected="false" aria-controls="material-panel" tabindex="-1" data-stage="questions-application"><span aria-hidden="true">🌱</span>Применение</button>
+        </div>
+        <div id="material-panel">
+          <div class="reader-content" id="content"></div>
+          <p class="status" id="material-status" role="status"></p>
+          <button class="action" type="button" id="retry" hidden>Повторить</button>
+          <div class="question-actions" id="question-actions" hidden>
+            <button class="action" type="button" id="more-questions">Ещё 5 вопросов</button>
+            <span class="batch-label" id="batch-label"></span>
+          </div>
+        </div>
+        <div class="dialog" id="dialog" hidden>
+          <p class="dialog-help" id="dialog-help">Задайте вопрос своими словами. Ответ можно уточнить в следующем сообщении.</p>
+          <div class="dialog-turns" id="dialog-turns" role="log" aria-label="История диалога" aria-live="polite"></div>
+          <div class="dialog-feedback">
+            <p class="status" id="dialog-status" role="status"></p>
+            <button class="action" type="button" id="retry-dialog" hidden>Повторить запрос</button>
+          </div>
+          <form id="dialog-form" class="dialog-form">
+            <label for="dialog-input">Ваш вопрос</label>
+            <textarea id="dialog-input" name="question" maxlength="2000" rows="2" required></textarea>
+            <button class="action" id="send-dialog" type="submit">Отправить</button>
+          </form>
+          <div class="voice-controls">
+            <button class="quiet voice-record" type="button" id="record-dialog" aria-pressed="false">Записать вопрос</button>
+            <button class="quiet" type="button" id="cancel-recording" hidden>Отменить запись</button>
+            <label class="quiet voice-upload" id="upload-dialog" hidden>
+              Выбрать аудиофайл
+              <input id="dialog-audio-file" type="file" accept="audio/*,.ogg,.m4a,.mp3,.wav,.webm,.flac">
+            </label>
+            <a class="quiet" id="chat-recording" href="https://t.me/StudyBibleGuide_bot?start=askvoice" hidden>Записать в чате</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="reader empty" id="setup">
+      <h2 id="setup-title">Открываем панель</h2>
+      <p id="setup-text" role="status"></p>
+      <button class="action" type="button" id="current" hidden>Открыть текущий отрывок</button>
+      <a class="action" id="return-chat" href="https://t.me/StudyBibleGuide_bot" hidden>Открыть чат с ботом</a>
+    </section>
+  </main>
+</body>
+</html>

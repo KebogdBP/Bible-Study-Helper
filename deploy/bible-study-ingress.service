@@ -1,0 +1,19 @@
+[Unit]
+Description=Bible Study Guide Mini App HTTPS ingress
+Wants=network-online.target bible-study-helper.service
+After=network-online.target bible-study-helper.service
+
+[Service]
+DynamicUser=yes
+RuntimeDirectory=bible-study-ingress
+RuntimeDirectoryMode=0755
+ExecStart=/usr/bin/python3 /opt/bible-study-helper/deploy/miniapp-ingress.py
+Restart=always
+RestartSec=12
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
